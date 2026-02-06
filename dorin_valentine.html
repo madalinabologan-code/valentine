@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Dorin 💕</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+.card {
+  background: #fff0f6;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(255,0,120,0.3);
+  width: 340px;
+}
+
+h1 {
+  color: #ff2f92;
+  font-size: 26px;
+}
+
+p {
+  color: #cc3366;
+  font-size: 18px;
+}
+
+.monkey {
+  font-size: 60px;
+  margin: 10px 0;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  padding: 12px 26px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #ffd6e6;
+  color: #cc3366;
+  position: absolute;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 22px;
+  animation: float 5s linear infinite;
+  color: #ff4d88;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="monkey">🐒💖🐒</div>
+  <h1>Dorin 💕</h1>
+  <p>
+    Vrei să fii<br>
+    <strong>Valentinul meu?</strong> 🌹 
+  </p>
+  <p>Promit iubire, râsete și maimuțici 🐵💞</p>
+
+  <div class="buttons">
+    <button id="yes">DAAA 💘</button>
+    <button id="no">NU 🙈</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+noBtn.style.top = "320px";
+noBtn.style.left = "180px";
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+  <div style="
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb6c1,#ffc0cb);
+    font-family:'Comic Sans MS', cursive;
+    text-align:center;">
+
+    <div style="font-size:70px;">🐒💖🐒</div>
+    <h1 style="color:#ff1a75;">YAAAAY 💕</h1>
+    <p style="font-size:22px;color:#cc3366;">
+      Dorin, acum ești<br>
+      Valentinul meu oficial 😘🌹
+    </p>
+  </div>`;
+});
+
+// inimioare plutitoare
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.innerHTML = Math.random() > 0.5 ? "💗" : "🐒";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
